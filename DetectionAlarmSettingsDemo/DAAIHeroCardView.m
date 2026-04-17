@@ -55,7 +55,7 @@
     self.descriptionLabel.translatesAutoresizingMaskIntoConstraints = NO;
     self.descriptionLabel.textColor = DASTokens.primaryPressedColor;
     self.descriptionLabel.font = DASTokens.descriptionFont;
-    self.descriptionLabel.numberOfLines = 2;
+    self.descriptionLabel.numberOfLines = 3;
     self.descriptionLabel.alpha = 0.7;
     [self addSubview:self.descriptionLabel];
 
@@ -102,10 +102,10 @@
 
         [self.descriptionLabel.leadingAnchor constraintEqualToAnchor:self.titleLabel.leadingAnchor],
         [self.descriptionLabel.topAnchor constraintEqualToAnchor:self.titleLabel.bottomAnchor constant:6.0],
-        [self.descriptionLabel.widthAnchor constraintEqualToConstant:236.0],
+        [self.descriptionLabel.trailingAnchor constraintEqualToAnchor:self.illustrationView.leadingAnchor constant:-8.0],
 
         [self.renewButtonView.leadingAnchor constraintEqualToAnchor:self.titleLabel.leadingAnchor],
-        [self.renewButtonView.topAnchor constraintEqualToAnchor:self.descriptionLabel.bottomAnchor constant:12.0],
+        [self.renewButtonView.topAnchor constraintEqualToAnchor:self.descriptionLabel.bottomAnchor constant:8.0],
         [self.renewButtonView.widthAnchor constraintEqualToConstant:72.0],
         [self.renewButtonView.heightAnchor constraintEqualToConstant:29.0],
 

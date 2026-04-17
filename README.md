@@ -6,7 +6,7 @@ Objective-C/UIKit demo for the "侦测报警设置" UI.
 
 - Project: 侦测报警设置 iOS Demo
 - Parent issue: AOV-5
-- Current issue: AOV-12
+- Current issue: AOV-13
 
 ## Figma
 
@@ -30,6 +30,12 @@ Objective-C/UIKit demo for the "侦测报警设置" UI.
 - `ViewController` owns the safe-area page shell, custom top navigation, and reusable scroll content container.
 - `Info.plist` declares a launch screen so the app runs full-screen on modern iPhone simulators.
 - Later UI issues should consume these token and data APIs instead of scattering constants in view code.
+
+## Visual Verification
+
+- Verified on iPhone 16 Simulator with iOS 18.5.
+- The AI card, switch rows, smart detection section, and multi-camera active card match the Figma layout structure and mock copy for node `2007:287`.
+- Known difference: the AI hero illustration is a UIKit-drawn local placeholder rather than the exact Figma vector asset.
 
 ## Build
 
