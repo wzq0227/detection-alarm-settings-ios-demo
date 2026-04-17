@@ -1,6 +1,8 @@
 #import "ViewController.h"
 #import "DAAIHeroCardView.h"
 #import "DAMockDataProvider.h"
+#import "DASettingCardView.h"
+#import "DASettingListItemView.h"
 #import "DASTokens.h"
 
 @interface ViewController ()
@@ -68,6 +70,7 @@
 - (void)setupContentContainer {
     NSDictionary<NSString *, id> *pageData = [DAMockDataProvider alarmSettingData];
     NSArray<NSDictionary<NSString *, id> *> *detections = pageData[@"detections"];
+    NSDictionary<NSString *, id> *aiAnalysis = pageData[@"aiAnalysis"];
 
     self.contentScrollView = [[UIScrollView alloc] init];
     self.contentScrollView.translatesAutoresizingMaskIntoConstraints = NO;
@@ -82,23 +85,17 @@
     self.contentStackView.spacing = 10.0;
     [self.contentScrollView addSubview:self.contentStackView];
 
-    UILabel *placeholderLabel = [[UILabel alloc] init];
-    placeholderLabel.translatesAutoresizingMaskIntoConstraints = NO;
-    placeholderLabel.text = [NSString stringWithFormat:@"页面容器已就绪 · %lu 项 mock 侦测", (unsigned long)detections.count];
-    placeholderLabel.textColor = DASTokens.textSecondaryColor;
-    placeholderLabel.font = DASTokens.descriptionFont;
-    placeholderLabel.textAlignment = NSTextAlignmentCenter;
-
-    UIView *placeholderCard = [[UIView alloc] init];
-    placeholderCard.translatesAutoresizingMaskIntoConstraints = NO;
-    placeholderCard.backgroundColor = DASTokens.cardColor;
-    placeholderCard.layer.cornerRadius = 12.0;
-    placeholderCard.layer.masksToBounds = YES;
-    [placeholderCard addSubview:placeholderLabel];
-
     DAAIHeroCardView *heroCardView = [[DAAIHeroCardView alloc] initWithData:pageData[@"aiCard"]];
+    DASettingCardView *aiAnalysisCard = [self makeAIAnalysisCardWithData:aiAnalysis];
+    UILabel *detectionSectionLabel = [self makeSectionTitleLabelWithText:@"智能侦测设置"];
+    DASettingCardView *detectionSettingsCard = [self makeDetectionSettingsCardWithDetections:detections];
+
     [self.contentStackView addArrangedSubview:heroCardView];
-    [self.contentStackView addArrangedSubview:placeholderCard];
+    [self.contentStackView addArrangedSubview:aiAnalysisCard];
+    [self.contentStackView setCustomSpacing:18.0 afterView:aiAnalysisCard];
+    [self.contentStackView addArrangedSubview:detectionSectionLabel];
+    [self.contentStackView setCustomSpacing:8.0 afterView:detectionSectionLabel];
+    [self.contentStackView addArrangedSubview:detectionSettingsCard];
 
     [NSLayoutConstraint activateConstraints:@[
         [self.contentScrollView.topAnchor constraintEqualToAnchor:self.navigationBar.bottomAnchor constant:25.0],
@@ -111,15 +108,66 @@
         [self.contentStackView.trailingAnchor constraintEqualToAnchor:self.contentScrollView.frameLayoutGuide.trailingAnchor constant:-12.0],
         [self.contentStackView.bottomAnchor constraintEqualToAnchor:self.contentScrollView.contentLayoutGuide.bottomAnchor],
 
-        [heroCardView.heightAnchor constraintEqualToConstant:142.0],
-        [placeholderCard.heightAnchor constraintEqualToConstant:54.0],
-        [placeholderLabel.centerXAnchor constraintEqualToAnchor:placeholderCard.centerXAnchor],
-        [placeholderLabel.centerYAnchor constraintEqualToAnchor:placeholderCard.centerYAnchor]
+        [heroCardView.heightAnchor constraintEqualToConstant:142.0]
     ]];
+}
+
+- (DASettingCardView *)makeAIAnalysisCardWithData:(NSDictionary<NSString *, id> *)data {
+    DASettingCardView *cardView = [[DASettingCardView alloc] initWithContentInsets:UIEdgeInsetsMake(16.0, 16.0, 16.0, 16.0) spacing:0.0];
+    DASettingListItemView *itemView = [[DASettingListItemView alloc] initWithTitle:data[@"title"]
+                                                                       description:data[@"description"]
+                                                                     accessoryType:DASettingListItemAccessoryTypeSwitch];
+    [itemView.switchView setOn:[data[@"enabled"] boolValue] animated:NO];
+    itemView.switchView.accessibilityIdentifier = @"ai-analysis-switch";
+    [itemView.switchView addTarget:self action:@selector(handleSettingSwitchValueChanged:) forControlEvents:UIControlEventValueChanged];
+    [cardView addContentView:itemView];
+    return cardView;
+}
+
+- (DASettingCardView *)makeDetectionSettingsCardWithDetections:(NSArray<NSDictionary<NSString *, id> *> *)detections {
+    DASettingCardView *cardView = [[DASettingCardView alloc] initWithContentInsets:UIEdgeInsetsMake(0.0, 16.0, 0.0, 16.0) spacing:0.0];
+
+    [detections enumerateObjectsUsingBlock:^(NSDictionary<NSString *, id> *itemData, NSUInteger index, BOOL *stop) {
+        DASettingListItemView *itemView = [[DASettingListItemView alloc] initWithTitle:itemData[@"title"]
+                                                                           description:nil
+                                                                         accessoryType:DASettingListItemAccessoryTypeSwitch];
+        [itemView.switchView setOn:[itemData[@"enabled"] boolValue] animated:NO];
+        itemView.switchView.accessibilityIdentifier = [NSString stringWithFormat:@"detection-%@-switch", itemData[@"key"]];
+        [itemView.switchView addTarget:self action:@selector(handleSettingSwitchValueChanged:) forControlEvents:UIControlEventValueChanged];
+        [cardView addContentView:itemView];
+        [itemView.heightAnchor constraintEqualToConstant:54.0].active = YES;
+
+        if (index < detections.count - 1) {
+            [cardView addContentView:[self makeSeparatorView]];
+        }
+    }];
+
+    return cardView;
+}
+
+- (UILabel *)makeSectionTitleLabelWithText:(NSString *)text {
+    UILabel *label = [[UILabel alloc] init];
+    label.translatesAutoresizingMaskIntoConstraints = NO;
+    label.text = text;
+    label.textColor = DASTokens.textSecondaryColor;
+    label.font = DASTokens.descriptionFont;
+    return label;
+}
+
+- (UIView *)makeSeparatorView {
+    UIView *separatorView = [[UIView alloc] init];
+    separatorView.translatesAutoresizingMaskIntoConstraints = NO;
+    separatorView.backgroundColor = [DASTokens.backgroundColor colorWithAlphaComponent:1.0];
+    [separatorView.heightAnchor constraintEqualToConstant:0.5].active = YES;
+    return separatorView;
 }
 
 - (void)handleBackButtonTap {
     NSLog(@"Detection alarm settings back tapped");
+}
+
+- (void)handleSettingSwitchValueChanged:(DASettingSwitchView *)sender {
+    NSLog(@"Detection alarm setting switched: %@ = %@", sender.accessibilityIdentifier, sender.isOn ? @"on" : @"off");
 }
 
 @end
