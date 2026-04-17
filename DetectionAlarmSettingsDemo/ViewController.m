@@ -71,6 +71,7 @@
     NSDictionary<NSString *, id> *pageData = [DAMockDataProvider alarmSettingData];
     NSArray<NSDictionary<NSString *, id> *> *detections = pageData[@"detections"];
     NSDictionary<NSString *, id> *aiAnalysis = pageData[@"aiAnalysis"];
+    NSDictionary<NSString *, id> *multiCamera = pageData[@"multiCamera"];
 
     self.contentScrollView = [[UIScrollView alloc] init];
     self.contentScrollView.translatesAutoresizingMaskIntoConstraints = NO;
@@ -89,6 +90,7 @@
     DASettingCardView *aiAnalysisCard = [self makeAIAnalysisCardWithData:aiAnalysis];
     UILabel *detectionSectionLabel = [self makeSectionTitleLabelWithText:@"智能侦测设置"];
     DASettingCardView *detectionSettingsCard = [self makeDetectionSettingsCardWithDetections:detections];
+    DASettingCardView *multiCameraCard = [self makeMultiCameraCardWithData:multiCamera];
 
     [self.contentStackView addArrangedSubview:heroCardView];
     [self.contentStackView addArrangedSubview:aiAnalysisCard];
@@ -96,6 +98,7 @@
     [self.contentStackView addArrangedSubview:detectionSectionLabel];
     [self.contentStackView setCustomSpacing:8.0 afterView:detectionSectionLabel];
     [self.contentStackView addArrangedSubview:detectionSettingsCard];
+    [self.contentStackView addArrangedSubview:multiCameraCard];
 
     [NSLayoutConstraint activateConstraints:@[
         [self.contentScrollView.topAnchor constraintEqualToAnchor:self.navigationBar.bottomAnchor constant:25.0],
@@ -108,7 +111,8 @@
         [self.contentStackView.trailingAnchor constraintEqualToAnchor:self.contentScrollView.frameLayoutGuide.trailingAnchor constant:-12.0],
         [self.contentStackView.bottomAnchor constraintEqualToAnchor:self.contentScrollView.contentLayoutGuide.bottomAnchor],
 
-        [heroCardView.heightAnchor constraintEqualToConstant:142.0]
+        [heroCardView.heightAnchor constraintEqualToConstant:142.0],
+        [multiCameraCard.heightAnchor constraintEqualToConstant:154.0]
     ]];
 }
 
@@ -145,6 +149,61 @@
     return cardView;
 }
 
+- (DASettingCardView *)makeMultiCameraCardWithData:(NSDictionary<NSString *, id> *)data {
+    DASettingCardView *cardView = [[DASettingCardView alloc] initWithContentInsets:UIEdgeInsetsMake(16.0, 16.0, 16.0, 16.0) spacing:0.0];
+    DASettingListItemView *itemView = [[DASettingListItemView alloc] initWithTitle:data[@"title"]
+                                                                       description:data[@"description"]
+                                                                     accessoryType:DASettingListItemAccessoryTypeArrow];
+    [itemView setDetailContentView:[self makeMultiCameraActiveViewWithData:data]];
+    [cardView addContentView:itemView];
+
+    UITapGestureRecognizer *tapRecognizer = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(handleMultiCameraCardTap)];
+    [cardView addGestureRecognizer:tapRecognizer];
+    cardView.accessibilityIdentifier = @"multi-camera-card";
+    return cardView;
+}
+
+- (UIView *)makeMultiCameraActiveViewWithData:(NSDictionary<NSString *, id> *)data {
+    UIView *containerView = [[UIView alloc] init];
+    containerView.translatesAutoresizingMaskIntoConstraints = NO;
+    containerView.backgroundColor = DASTokens.backgroundColor;
+    containerView.layer.cornerRadius = 10.0;
+    containerView.layer.masksToBounds = YES;
+
+    UIStackView *textStackView = [[UIStackView alloc] init];
+    textStackView.translatesAutoresizingMaskIntoConstraints = NO;
+    textStackView.axis = UILayoutConstraintAxisVertical;
+    textStackView.spacing = 5.0;
+    [containerView addSubview:textStackView];
+
+    UILabel *activeLabel = [[UILabel alloc] init];
+    activeLabel.text = data[@"activeLabel"];
+    activeLabel.textColor = DASTokens.textPrimaryColor;
+    activeLabel.font = DASTokens.bodyFont;
+    [textStackView addArrangedSubview:activeLabel];
+
+    UILabel *cameraLabel = [[UILabel alloc] init];
+    cameraLabel.text = [self cameraListTextFromData:data];
+    cameraLabel.textColor = DASTokens.textSecondaryColor;
+    cameraLabel.font = DASTokens.descriptionFont;
+    cameraLabel.numberOfLines = 1;
+    [textStackView addArrangedSubview:cameraLabel];
+
+    [NSLayoutConstraint activateConstraints:@[
+        [containerView.heightAnchor constraintEqualToConstant:58.0],
+        [textStackView.leadingAnchor constraintEqualToAnchor:containerView.leadingAnchor constant:12.0],
+        [textStackView.trailingAnchor constraintEqualToAnchor:containerView.trailingAnchor constant:-12.0],
+        [textStackView.centerYAnchor constraintEqualToAnchor:containerView.centerYAnchor]
+    ]];
+
+    return containerView;
+}
+
+- (NSString *)cameraListTextFromData:(NSDictionary<NSString *, id> *)data {
+    NSArray<NSString *> *cameras = data[@"cameras"];
+    return [cameras componentsJoinedByString:@"、"];
+}
+
 - (UILabel *)makeSectionTitleLabelWithText:(NSString *)text {
     UILabel *label = [[UILabel alloc] init];
     label.translatesAutoresizingMaskIntoConstraints = NO;
@@ -168,6 +227,10 @@
 
 - (void)handleSettingSwitchValueChanged:(DASettingSwitchView *)sender {
     NSLog(@"Detection alarm setting switched: %@ = %@", sender.accessibilityIdentifier, sender.isOn ? @"on" : @"off");
+}
+
+- (void)handleMultiCameraCardTap {
+    NSLog(@"Multi-camera detection card tapped");
 }
 
 @end

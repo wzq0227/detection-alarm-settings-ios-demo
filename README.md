@@ -6,7 +6,7 @@ Objective-C/UIKit demo for the "侦测报警设置" UI.
 
 - Project: 侦测报警设置 iOS Demo
 - Parent issue: AOV-5
-- Current issue: AOV-11
+- Current issue: AOV-12
 
 ## Figma
 
@@ -26,6 +26,7 @@ Objective-C/UIKit demo for the "侦测报警设置" UI.
 - `DAAIHeroCardView` renders the top AI analysis renewal card with gradient styling and a local illustration placeholder.
 - `DASettingCardView`, `DASettingListItemView`, `DASettingSwitchView`, and `DAAccessoryArrowView` provide reusable settings primitives.
 - `ViewController` renders the AI analysis switch and smart detection switch list from mock data.
+- `ViewController` renders the multi-camera active card from mock camera data.
 - `ViewController` owns the safe-area page shell, custom top navigation, and reusable scroll content container.
 - `Info.plist` declares a launch screen so the app runs full-screen on modern iPhone simulators.
 - Later UI issues should consume these token and data APIs instead of scattering constants in view code.
