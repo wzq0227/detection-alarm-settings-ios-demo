@@ -14,6 +14,8 @@
 		111111111111111111111105 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 111111111111111111111020 /* UIKit.framework */; };
 		111111111111111111111106 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 111111111111111111111021 /* Foundation.framework */; };
 		111111111111111111111107 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 111111111111111111111022 /* CoreGraphics.framework */; };
+		111111111111111111111108 /* DASTokens.m in Sources */ = {isa = PBXBuildFile; fileRef = 111111111111111111111010 /* DASTokens.m */; };
+		111111111111111111111109 /* DAMockDataProvider.m in Sources */ = {isa = PBXBuildFile; fileRef = 111111111111111111111012 /* DAMockDataProvider.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -25,6 +27,10 @@
 		111111111111111111111006 /* ViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ViewController.h; sourceTree = "<group>"; };
 		111111111111111111111007 /* ViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ViewController.m; sourceTree = "<group>"; };
 		111111111111111111111008 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		111111111111111111111009 /* DASTokens.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DASTokens.h; sourceTree = "<group>"; };
+		111111111111111111111010 /* DASTokens.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DASTokens.m; sourceTree = "<group>"; };
+		111111111111111111111011 /* DAMockDataProvider.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DAMockDataProvider.h; sourceTree = "<group>"; };
+		111111111111111111111012 /* DAMockDataProvider.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DAMockDataProvider.m; sourceTree = "<group>"; };
 		111111111111111111111020 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
 		111111111111111111111021 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		111111111111111111111022 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
@@ -65,6 +71,10 @@
 				111111111111111111111005 /* SceneDelegate.m */,
 				111111111111111111111006 /* ViewController.h */,
 				111111111111111111111007 /* ViewController.m */,
+				111111111111111111111009 /* DASTokens.h */,
+				111111111111111111111010 /* DASTokens.m */,
+				111111111111111111111011 /* DAMockDataProvider.h */,
+				111111111111111111111012 /* DAMockDataProvider.m */,
 			);
 			path = DetectionAlarmSettingsDemo;
 			sourceTree = "<group>";
@@ -148,6 +158,8 @@
 				111111111111111111111102 /* AppDelegate.m in Sources */,
 				111111111111111111111103 /* SceneDelegate.m in Sources */,
 				111111111111111111111104 /* ViewController.m in Sources */,
+				111111111111111111111108 /* DASTokens.m in Sources */,
+				111111111111111111111109 /* DAMockDataProvider.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

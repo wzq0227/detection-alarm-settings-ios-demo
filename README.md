@@ -19,6 +19,12 @@ Objective-C/UIKit demo for the "侦测报警设置" UI.
 - Xcode 26.0.1 or newer
 - iOS Simulator
 
+## Implementation Notes
+
+- `DASTokens` centralizes Figma colors and typography for `2007:287`.
+- `DAMockDataProvider` owns the page copy and mock switch/camera state.
+- Later UI issues should consume these token and data APIs instead of scattering constants in view code.
+
 ## Build
 
 ```sh

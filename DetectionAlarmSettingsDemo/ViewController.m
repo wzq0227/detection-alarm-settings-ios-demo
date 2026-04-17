@@ -1,4 +1,6 @@
 #import "ViewController.h"
+#import "DAMockDataProvider.h"
+#import "DASTokens.h"
 
 @interface ViewController ()
 
@@ -12,34 +14,28 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
 
-    self.view.backgroundColor = [UIColor colorWithRed:245.0 / 255.0
-                                                green:247.0 / 255.0
-                                                 blue:250.0 / 255.0
-                                                alpha:1.0];
+    self.view.backgroundColor = DASTokens.backgroundColor;
 
     [self setupPlaceholderContent];
 }
 
 - (void)setupPlaceholderContent {
+    NSDictionary<NSString *, id> *pageData = [DAMockDataProvider alarmSettingData];
+    NSArray<NSDictionary<NSString *, id> *> *detections = pageData[@"detections"];
+
     self.titleLabel = [[UILabel alloc] init];
     self.titleLabel.translatesAutoresizingMaskIntoConstraints = NO;
-    self.titleLabel.text = @"侦测报警设置";
-    self.titleLabel.textColor = [UIColor colorWithRed:16.0 / 255.0
-                                                green:16.0 / 255.0
-                                                 blue:16.0 / 255.0
-                                                alpha:1.0];
-    self.titleLabel.font = [UIFont systemFontOfSize:16.0 weight:UIFontWeightSemibold];
+    self.titleLabel.text = pageData[@"pageTitle"];
+    self.titleLabel.textColor = DASTokens.textPrimaryColor;
+    self.titleLabel.font = DASTokens.navigationTitleFont;
     self.titleLabel.textAlignment = NSTextAlignmentCenter;
     [self.view addSubview:self.titleLabel];
 
     self.subtitleLabel = [[UILabel alloc] init];
     self.subtitleLabel.translatesAutoresizingMaskIntoConstraints = NO;
-    self.subtitleLabel.text = @"Objective-C/UIKit Demo";
-    self.subtitleLabel.textColor = [UIColor colorWithRed:153.0 / 255.0
-                                                   green:153.0 / 255.0
-                                                    blue:153.0 / 255.0
-                                                   alpha:1.0];
-    self.subtitleLabel.font = [UIFont systemFontOfSize:14.0 weight:UIFontWeightRegular];
+    self.subtitleLabel.text = [NSString stringWithFormat:@"Mock 数据已接入 · %lu 项侦测", (unsigned long)detections.count];
+    self.subtitleLabel.textColor = DASTokens.textSecondaryColor;
+    self.subtitleLabel.font = DASTokens.bodyFont;
     self.subtitleLabel.textAlignment = NSTextAlignmentCenter;
     [self.view addSubview:self.subtitleLabel];
 
