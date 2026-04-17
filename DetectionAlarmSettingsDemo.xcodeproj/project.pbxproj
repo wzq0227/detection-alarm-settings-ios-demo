@@ -17,6 +17,10 @@
 		111111111111111111111108 /* DASTokens.m in Sources */ = {isa = PBXBuildFile; fileRef = 111111111111111111111010 /* DASTokens.m */; };
 		111111111111111111111109 /* DAMockDataProvider.m in Sources */ = {isa = PBXBuildFile; fileRef = 111111111111111111111012 /* DAMockDataProvider.m */; };
 		111111111111111111111110 /* DAAIHeroCardView.m in Sources */ = {isa = PBXBuildFile; fileRef = 111111111111111111111014 /* DAAIHeroCardView.m */; };
+		111111111111111111111111 /* DASettingSwitchView.m in Sources */ = {isa = PBXBuildFile; fileRef = 111111111111111111111016 /* DASettingSwitchView.m */; };
+		111111111111111111111112 /* DAAccessoryArrowView.m in Sources */ = {isa = PBXBuildFile; fileRef = 111111111111111111111018 /* DAAccessoryArrowView.m */; };
+		111111111111111111111113 /* DASettingCardView.m in Sources */ = {isa = PBXBuildFile; fileRef = 111111111111111111111024 /* DASettingCardView.m */; };
+		111111111111111111111114 /* DASettingListItemView.m in Sources */ = {isa = PBXBuildFile; fileRef = 111111111111111111111026 /* DASettingListItemView.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -34,6 +38,14 @@
 		111111111111111111111012 /* DAMockDataProvider.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DAMockDataProvider.m; sourceTree = "<group>"; };
 		111111111111111111111013 /* DAAIHeroCardView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DAAIHeroCardView.h; sourceTree = "<group>"; };
 		111111111111111111111014 /* DAAIHeroCardView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DAAIHeroCardView.m; sourceTree = "<group>"; };
+		111111111111111111111015 /* DASettingSwitchView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DASettingSwitchView.h; sourceTree = "<group>"; };
+		111111111111111111111016 /* DASettingSwitchView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DASettingSwitchView.m; sourceTree = "<group>"; };
+		111111111111111111111017 /* DAAccessoryArrowView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DAAccessoryArrowView.h; sourceTree = "<group>"; };
+		111111111111111111111018 /* DAAccessoryArrowView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DAAccessoryArrowView.m; sourceTree = "<group>"; };
+		111111111111111111111023 /* DASettingCardView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DASettingCardView.h; sourceTree = "<group>"; };
+		111111111111111111111024 /* DASettingCardView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DASettingCardView.m; sourceTree = "<group>"; };
+		111111111111111111111025 /* DASettingListItemView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DASettingListItemView.h; sourceTree = "<group>"; };
+		111111111111111111111026 /* DASettingListItemView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DASettingListItemView.m; sourceTree = "<group>"; };
 		111111111111111111111020 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
 		111111111111111111111021 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		111111111111111111111022 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
@@ -80,6 +92,14 @@
 				111111111111111111111012 /* DAMockDataProvider.m */,
 				111111111111111111111013 /* DAAIHeroCardView.h */,
 				111111111111111111111014 /* DAAIHeroCardView.m */,
+				111111111111111111111015 /* DASettingSwitchView.h */,
+				111111111111111111111016 /* DASettingSwitchView.m */,
+				111111111111111111111017 /* DAAccessoryArrowView.h */,
+				111111111111111111111018 /* DAAccessoryArrowView.m */,
+				111111111111111111111023 /* DASettingCardView.h */,
+				111111111111111111111024 /* DASettingCardView.m */,
+				111111111111111111111025 /* DASettingListItemView.h */,
+				111111111111111111111026 /* DASettingListItemView.m */,
 			);
 			path = DetectionAlarmSettingsDemo;
 			sourceTree = "<group>";
@@ -166,6 +186,10 @@
 				111111111111111111111108 /* DASTokens.m in Sources */,
 				111111111111111111111109 /* DAMockDataProvider.m in Sources */,
 				111111111111111111111110 /* DAAIHeroCardView.m in Sources */,
+				111111111111111111111111 /* DASettingSwitchView.m in Sources */,
+				111111111111111111111112 /* DAAccessoryArrowView.m in Sources */,
+				111111111111111111111113 /* DASettingCardView.m in Sources */,
+				111111111111111111111114 /* DASettingListItemView.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

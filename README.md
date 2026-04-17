@@ -24,6 +24,7 @@ Objective-C/UIKit demo for the "侦测报警设置" UI.
 - `DASTokens` centralizes Figma colors and typography for `2007:287`.
 - `DAMockDataProvider` owns the page copy and mock switch/camera state.
 - `DAAIHeroCardView` renders the top AI analysis renewal card with gradient styling and a local illustration placeholder.
+- `DASettingCardView`, `DASettingListItemView`, `DASettingSwitchView`, and `DAAccessoryArrowView` provide reusable settings primitives.
 - `ViewController` owns the safe-area page shell, custom top navigation, and reusable scroll content container.
 - Later UI issues should consume these token and data APIs instead of scattering constants in view code.
 
