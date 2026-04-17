@@ -1,4 +1,5 @@
 #import "ViewController.h"
+#import "DAAIHeroCardView.h"
 #import "DAMockDataProvider.h"
 #import "DASTokens.h"
 
@@ -65,7 +66,8 @@
 }
 
 - (void)setupContentContainer {
-    NSArray<NSDictionary<NSString *, id> *> *detections = [DAMockDataProvider alarmSettingData][@"detections"];
+    NSDictionary<NSString *, id> *pageData = [DAMockDataProvider alarmSettingData];
+    NSArray<NSDictionary<NSString *, id> *> *detections = pageData[@"detections"];
 
     self.contentScrollView = [[UIScrollView alloc] init];
     self.contentScrollView.translatesAutoresizingMaskIntoConstraints = NO;
@@ -94,6 +96,8 @@
     placeholderCard.layer.masksToBounds = YES;
     [placeholderCard addSubview:placeholderLabel];
 
+    DAAIHeroCardView *heroCardView = [[DAAIHeroCardView alloc] initWithData:pageData[@"aiCard"]];
+    [self.contentStackView addArrangedSubview:heroCardView];
     [self.contentStackView addArrangedSubview:placeholderCard];
 
     [NSLayoutConstraint activateConstraints:@[
@@ -107,6 +111,7 @@
         [self.contentStackView.trailingAnchor constraintEqualToAnchor:self.contentScrollView.frameLayoutGuide.trailingAnchor constant:-12.0],
         [self.contentStackView.bottomAnchor constraintEqualToAnchor:self.contentScrollView.contentLayoutGuide.bottomAnchor],
 
+        [heroCardView.heightAnchor constraintEqualToConstant:142.0],
         [placeholderCard.heightAnchor constraintEqualToConstant:54.0],
         [placeholderLabel.centerXAnchor constraintEqualToAnchor:placeholderCard.centerXAnchor],
         [placeholderLabel.centerYAnchor constraintEqualToAnchor:placeholderCard.centerYAnchor]
