@@ -25,7 +25,14 @@
             @"title": @"多镜头侦测开关",
             @"description": @"支持为不同镜头分别开启智能侦测",
             @"activeLabel": @"已生效",
-            @"cameras": @[@"枪机", @"变焦球机", @"左球机", @"右球机"]
+            @"emptyTitle": @"请选择镜头",
+            @"cameras": @[
+                @{@"key": @"gun", @"title": @"枪机", @"selected": @YES},
+                @{@"key": @"zoom", @"title": @"变焦球机", @"selected": @YES},
+                @{@"key": @"left", @"title": @"左球机", @"selected": @YES},
+                @{@"key": @"right", @"title": @"右球机", @"selected": @YES}
+            ],
+            @"enabledDetections": @[@"人形侦测", @"声音侦测", @"移动侦测", @"车型侦测"]
         }
     };
 }
