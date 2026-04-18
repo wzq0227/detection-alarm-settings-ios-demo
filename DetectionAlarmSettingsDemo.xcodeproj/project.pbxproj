@@ -21,6 +21,11 @@
 		111111111111111111111112 /* DAAccessoryArrowView.m in Sources */ = {isa = PBXBuildFile; fileRef = 111111111111111111111018 /* DAAccessoryArrowView.m */; };
 		111111111111111111111113 /* DASettingCardView.m in Sources */ = {isa = PBXBuildFile; fileRef = 111111111111111111111024 /* DASettingCardView.m */; };
 		111111111111111111111114 /* DASettingListItemView.m in Sources */ = {isa = PBXBuildFile; fileRef = 111111111111111111111026 /* DASettingListItemView.m */; };
+		111111111111111111111115 /* DAHeroTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 111111111111111111111028 /* DAHeroTableViewCell.m */; };
+		111111111111111111111116 /* DASettingsTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 111111111111111111111031 /* DASettingsTableViewCell.m */; };
+		111111111111111111111117 /* DAMultiCameraDiagramView.m in Sources */ = {isa = PBXBuildFile; fileRef = 111111111111111111111033 /* DAMultiCameraDiagramView.m */; };
+		111111111111111111111118 /* DAMultiCameraDetailViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 111111111111111111111035 /* DAMultiCameraDetailViewController.m */; };
+		3AFC17731033489BC8E50669 /* libPods-DetectionAlarmSettingsDemo.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 4B2629C647819C4E59BE4006 /* libPods-DetectionAlarmSettingsDemo.a */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -42,14 +47,25 @@
 		111111111111111111111016 /* DASettingSwitchView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DASettingSwitchView.m; sourceTree = "<group>"; };
 		111111111111111111111017 /* DAAccessoryArrowView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DAAccessoryArrowView.h; sourceTree = "<group>"; };
 		111111111111111111111018 /* DAAccessoryArrowView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DAAccessoryArrowView.m; sourceTree = "<group>"; };
+		111111111111111111111020 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
+		111111111111111111111021 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		111111111111111111111022 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
 		111111111111111111111023 /* DASettingCardView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DASettingCardView.h; sourceTree = "<group>"; };
 		111111111111111111111024 /* DASettingCardView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DASettingCardView.m; sourceTree = "<group>"; };
 		111111111111111111111025 /* DASettingListItemView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DASettingListItemView.h; sourceTree = "<group>"; };
 		111111111111111111111026 /* DASettingListItemView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DASettingListItemView.m; sourceTree = "<group>"; };
-		111111111111111111111020 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
-		111111111111111111111021 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
-		111111111111111111111022 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
+		111111111111111111111027 /* DAHeroTableViewCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DAHeroTableViewCell.h; sourceTree = "<group>"; };
+		111111111111111111111028 /* DAHeroTableViewCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DAHeroTableViewCell.m; sourceTree = "<group>"; };
+		111111111111111111111029 /* DASettingsTableViewCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DASettingsTableViewCell.h; sourceTree = "<group>"; };
 		111111111111111111111030 /* DetectionAlarmSettingsDemo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DetectionAlarmSettingsDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		111111111111111111111031 /* DASettingsTableViewCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DASettingsTableViewCell.m; sourceTree = "<group>"; };
+		111111111111111111111032 /* DAMultiCameraDiagramView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DAMultiCameraDiagramView.h; sourceTree = "<group>"; };
+		111111111111111111111033 /* DAMultiCameraDiagramView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DAMultiCameraDiagramView.m; sourceTree = "<group>"; };
+		111111111111111111111034 /* DAMultiCameraDetailViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DAMultiCameraDetailViewController.h; sourceTree = "<group>"; };
+		111111111111111111111035 /* DAMultiCameraDetailViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DAMultiCameraDetailViewController.m; sourceTree = "<group>"; };
+		4B2629C647819C4E59BE4006 /* libPods-DetectionAlarmSettingsDemo.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-DetectionAlarmSettingsDemo.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		932305009101F47DDADDC4E5 /* Pods-DetectionAlarmSettingsDemo.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-DetectionAlarmSettingsDemo.debug.xcconfig"; path = "Target Support Files/Pods-DetectionAlarmSettingsDemo/Pods-DetectionAlarmSettingsDemo.debug.xcconfig"; sourceTree = "<group>"; };
+		A6008351D9703150036F5287 /* Pods-DetectionAlarmSettingsDemo.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-DetectionAlarmSettingsDemo.release.xcconfig"; path = "Target Support Files/Pods-DetectionAlarmSettingsDemo/Pods-DetectionAlarmSettingsDemo.release.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -60,6 +76,7 @@
 				111111111111111111111105 /* UIKit.framework in Frameworks */,
 				111111111111111111111106 /* Foundation.framework in Frameworks */,
 				111111111111111111111107 /* CoreGraphics.framework in Frameworks */,
+				3AFC17731033489BC8E50669 /* libPods-DetectionAlarmSettingsDemo.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -72,6 +89,7 @@
 				111111111111111111111301 /* DetectionAlarmSettingsDemo */,
 				111111111111111111111302 /* Frameworks */,
 				111111111111111111111303 /* Products */,
+				8DD709D93297F78D296C4B6A /* Pods */,
 			);
 			sourceTree = "<group>";
 		};
@@ -100,6 +118,14 @@
 				111111111111111111111024 /* DASettingCardView.m */,
 				111111111111111111111025 /* DASettingListItemView.h */,
 				111111111111111111111026 /* DASettingListItemView.m */,
+				111111111111111111111027 /* DAHeroTableViewCell.h */,
+				111111111111111111111028 /* DAHeroTableViewCell.m */,
+				111111111111111111111029 /* DASettingsTableViewCell.h */,
+				111111111111111111111031 /* DASettingsTableViewCell.m */,
+				111111111111111111111032 /* DAMultiCameraDiagramView.h */,
+				111111111111111111111033 /* DAMultiCameraDiagramView.m */,
+				111111111111111111111034 /* DAMultiCameraDetailViewController.h */,
+				111111111111111111111035 /* DAMultiCameraDetailViewController.m */,
 			);
 			path = DetectionAlarmSettingsDemo;
 			sourceTree = "<group>";
@@ -110,6 +136,7 @@
 				111111111111111111111020 /* UIKit.framework */,
 				111111111111111111111021 /* Foundation.framework */,
 				111111111111111111111022 /* CoreGraphics.framework */,
+				4B2629C647819C4E59BE4006 /* libPods-DetectionAlarmSettingsDemo.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -122,6 +149,16 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		8DD709D93297F78D296C4B6A /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				932305009101F47DDADDC4E5 /* Pods-DetectionAlarmSettingsDemo.debug.xcconfig */,
+				A6008351D9703150036F5287 /* Pods-DetectionAlarmSettingsDemo.release.xcconfig */,
+			);
+			name = Pods;
+			path = Pods;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -129,6 +166,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 111111111111111111111701 /* Build configuration list for PBXNativeTarget "DetectionAlarmSettingsDemo" */;
 			buildPhases = (
+				79B7ED54F4A323EF9C256427 /* [CP] Check Pods Manifest.lock */,
 				111111111111111111111200 /* Sources */,
 				111111111111111111111201 /* Frameworks */,
 			);
@@ -162,7 +200,7 @@
 			knownRegions = (
 				en,
 				Base,
-				zh-Hans,
+				"zh-Hans",
 			);
 			mainGroup = 111111111111111111111300;
 			productRefGroup = 111111111111111111111303 /* Products */;
@@ -173,6 +211,31 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		79B7ED54F4A323EF9C256427 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-DetectionAlarmSettingsDemo-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		111111111111111111111200 /* Sources */ = {
@@ -190,6 +253,10 @@
 				111111111111111111111112 /* DAAccessoryArrowView.m in Sources */,
 				111111111111111111111113 /* DASettingCardView.m in Sources */,
 				111111111111111111111114 /* DASettingListItemView.m in Sources */,
+				111111111111111111111115 /* DAHeroTableViewCell.m in Sources */,
+				111111111111111111111116 /* DASettingsTableViewCell.m in Sources */,
+				111111111111111111111117 /* DAMultiCameraDiagramView.m in Sources */,
+				111111111111111111111118 /* DAMultiCameraDetailViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -312,6 +379,7 @@
 		};
 		111111111111111111111602 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 932305009101F47DDADDC4E5 /* Pods-DetectionAlarmSettingsDemo.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = "";
 				CODE_SIGN_STYLE = Automatic;
@@ -335,6 +403,7 @@
 		};
 		111111111111111111111603 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = A6008351D9703150036F5287 /* Pods-DetectionAlarmSettingsDemo.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = "";
 				CODE_SIGN_STYLE = Automatic;

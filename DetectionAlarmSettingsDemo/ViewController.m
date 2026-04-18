@@ -1,17 +1,28 @@
 #import "ViewController.h"
-#import "DAAIHeroCardView.h"
+#import "DAAccessoryArrowView.h"
+#import "DAHeroTableViewCell.h"
 #import "DAMockDataProvider.h"
-#import "DASettingCardView.h"
-#import "DASettingListItemView.h"
+#import "DAMultiCameraDetailViewController.h"
+#import "DASettingsTableViewCell.h"
 #import "DASTokens.h"
+#import <Masonry/Masonry.h>
 
-@interface ViewController ()
+typedef NS_ENUM(NSInteger, DAAlarmSettingsSection) {
+    DAAlarmSettingsSectionHero,
+    DAAlarmSettingsSectionMultiCamera,
+    DAAlarmSettingsSectionAIAnalysis,
+    DAAlarmSettingsSectionDetections,
+    DAAlarmSettingsSectionCount
+};
+
+@interface ViewController () <UITableViewDataSource, UITableViewDelegate, DAMultiCameraDetailViewControllerDelegate>
 
 @property (nonatomic, strong) UIView *navigationBar;
 @property (nonatomic, strong) UIButton *backButton;
 @property (nonatomic, strong) UILabel *navigationTitleLabel;
-@property (nonatomic, strong) UIScrollView *contentScrollView;
-@property (nonatomic, strong) UIStackView *contentStackView;
+@property (nonatomic, strong) UITableView *tableView;
+@property (nonatomic, copy) NSDictionary<NSString *, id> *pageData;
+@property (nonatomic, strong) NSMutableArray<NSMutableDictionary<NSString *, id> *> *cameraItems;
 
 @end
 
@@ -20,217 +31,300 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
 
+    self.pageData = [DAMockDataProvider alarmSettingData];
+    self.cameraItems = [self mutableCameraItemsFromData:self.pageData[@"multiCamera"][@"cameras"]];
     self.view.backgroundColor = DASTokens.backgroundColor;
 
     [self setupNavigationBar];
-    [self setupContentContainer];
+    [self setupTableView];
 }
 
 - (void)setupNavigationBar {
-    NSDictionary<NSString *, id> *pageData = [DAMockDataProvider alarmSettingData];
-
     self.navigationBar = [[UIView alloc] init];
-    self.navigationBar.translatesAutoresizingMaskIntoConstraints = NO;
     self.navigationBar.backgroundColor = DASTokens.cardColor;
     [self.view addSubview:self.navigationBar];
 
     self.backButton = [UIButton buttonWithType:UIButtonTypeSystem];
-    self.backButton.translatesAutoresizingMaskIntoConstraints = NO;
     self.backButton.tintColor = DASTokens.textPrimaryColor;
     self.backButton.accessibilityLabel = @"返回";
-    UIImage *backImage = [UIImage systemImageNamed:@"chevron.left"];
-    [self.backButton setImage:backImage forState:UIControlStateNormal];
+    [self.backButton setImage:[UIImage systemImageNamed:@"chevron.left"] forState:UIControlStateNormal];
     [self.backButton addTarget:self action:@selector(handleBackButtonTap) forControlEvents:UIControlEventTouchUpInside];
     [self.navigationBar addSubview:self.backButton];
 
     self.navigationTitleLabel = [[UILabel alloc] init];
-    self.navigationTitleLabel.translatesAutoresizingMaskIntoConstraints = NO;
-    self.navigationTitleLabel.text = pageData[@"pageTitle"];
+    self.navigationTitleLabel.text = self.pageData[@"pageTitle"];
     self.navigationTitleLabel.textColor = DASTokens.textPrimaryColor;
     self.navigationTitleLabel.font = DASTokens.navigationTitleFont;
     self.navigationTitleLabel.textAlignment = NSTextAlignmentCenter;
     [self.navigationBar addSubview:self.navigationTitleLabel];
 
-    [NSLayoutConstraint activateConstraints:@[
-        [self.navigationBar.topAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.topAnchor],
-        [self.navigationBar.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor],
-        [self.navigationBar.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor],
-        [self.navigationBar.heightAnchor constraintEqualToConstant:44.0],
-
-        [self.backButton.leadingAnchor constraintEqualToAnchor:self.navigationBar.leadingAnchor constant:8.0],
-        [self.backButton.centerYAnchor constraintEqualToAnchor:self.navigationBar.centerYAnchor],
-        [self.backButton.widthAnchor constraintEqualToConstant:40.0],
-        [self.backButton.heightAnchor constraintEqualToConstant:44.0],
-
-        [self.navigationTitleLabel.centerXAnchor constraintEqualToAnchor:self.navigationBar.centerXAnchor],
-        [self.navigationTitleLabel.centerYAnchor constraintEqualToAnchor:self.navigationBar.centerYAnchor]
-    ]];
+    [self.navigationBar mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.top.equalTo(self.view.mas_safeAreaLayoutGuideTop);
+        make.leading.trailing.equalTo(self.view);
+        make.height.mas_equalTo(44.0);
+    }];
+    [self.backButton mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.leading.equalTo(self.navigationBar).offset(8.0);
+        make.centerY.equalTo(self.navigationBar);
+        make.width.mas_equalTo(40.0);
+        make.height.mas_equalTo(44.0);
+    }];
+    [self.navigationTitleLabel mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.center.equalTo(self.navigationBar);
+    }];
 }
 
-- (void)setupContentContainer {
-    NSDictionary<NSString *, id> *pageData = [DAMockDataProvider alarmSettingData];
-    NSArray<NSDictionary<NSString *, id> *> *detections = pageData[@"detections"];
-    NSDictionary<NSString *, id> *aiAnalysis = pageData[@"aiAnalysis"];
-    NSDictionary<NSString *, id> *multiCamera = pageData[@"multiCamera"];
+- (void)setupTableView {
+    self.tableView = [[UITableView alloc] initWithFrame:CGRectZero style:UITableViewStylePlain];
+    self.tableView.backgroundColor = UIColor.clearColor;
+    self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
+    self.tableView.showsVerticalScrollIndicator = NO;
+    self.tableView.dataSource = self;
+    self.tableView.delegate = self;
+    self.tableView.contentInset = UIEdgeInsetsMake(25.0, 0.0, 24.0, 0.0);
+    [self.view addSubview:self.tableView];
 
-    self.contentScrollView = [[UIScrollView alloc] init];
-    self.contentScrollView.translatesAutoresizingMaskIntoConstraints = NO;
-    self.contentScrollView.alwaysBounceVertical = YES;
-    self.contentScrollView.showsVerticalScrollIndicator = NO;
-    self.contentScrollView.backgroundColor = UIColor.clearColor;
-    [self.view addSubview:self.contentScrollView];
-
-    self.contentStackView = [[UIStackView alloc] init];
-    self.contentStackView.translatesAutoresizingMaskIntoConstraints = NO;
-    self.contentStackView.axis = UILayoutConstraintAxisVertical;
-    self.contentStackView.spacing = 10.0;
-    [self.contentScrollView addSubview:self.contentStackView];
-
-    DAAIHeroCardView *heroCardView = [[DAAIHeroCardView alloc] initWithData:pageData[@"aiCard"]];
-    DASettingCardView *aiAnalysisCard = [self makeAIAnalysisCardWithData:aiAnalysis];
-    UILabel *detectionSectionLabel = [self makeSectionTitleLabelWithText:@"智能侦测设置"];
-    DASettingCardView *detectionSettingsCard = [self makeDetectionSettingsCardWithDetections:detections];
-    DASettingCardView *multiCameraCard = [self makeMultiCameraCardWithData:multiCamera];
-
-    [self.contentStackView addArrangedSubview:heroCardView];
-    [self.contentStackView addArrangedSubview:aiAnalysisCard];
-    [self.contentStackView setCustomSpacing:18.0 afterView:aiAnalysisCard];
-    [self.contentStackView addArrangedSubview:detectionSectionLabel];
-    [self.contentStackView setCustomSpacing:8.0 afterView:detectionSectionLabel];
-    [self.contentStackView addArrangedSubview:detectionSettingsCard];
-    [self.contentStackView addArrangedSubview:multiCameraCard];
-
-    [NSLayoutConstraint activateConstraints:@[
-        [self.contentScrollView.topAnchor constraintEqualToAnchor:self.navigationBar.bottomAnchor constant:25.0],
-        [self.contentScrollView.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor],
-        [self.contentScrollView.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor],
-        [self.contentScrollView.bottomAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.bottomAnchor],
-
-        [self.contentStackView.topAnchor constraintEqualToAnchor:self.contentScrollView.contentLayoutGuide.topAnchor],
-        [self.contentStackView.leadingAnchor constraintEqualToAnchor:self.contentScrollView.frameLayoutGuide.leadingAnchor constant:12.0],
-        [self.contentStackView.trailingAnchor constraintEqualToAnchor:self.contentScrollView.frameLayoutGuide.trailingAnchor constant:-12.0],
-        [self.contentStackView.bottomAnchor constraintEqualToAnchor:self.contentScrollView.contentLayoutGuide.bottomAnchor],
-
-        [heroCardView.heightAnchor constraintEqualToConstant:142.0],
-        [multiCameraCard.heightAnchor constraintEqualToConstant:154.0]
-    ]];
+    [self.tableView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.top.equalTo(self.navigationBar.mas_bottom);
+        make.leading.trailing.equalTo(self.view);
+        make.bottom.equalTo(self.view.mas_safeAreaLayoutGuideBottom);
+    }];
 }
 
-- (DASettingCardView *)makeAIAnalysisCardWithData:(NSDictionary<NSString *, id> *)data {
-    DASettingCardView *cardView = [[DASettingCardView alloc] initWithContentInsets:UIEdgeInsetsMake(16.0, 16.0, 16.0, 16.0) spacing:0.0];
-    DASettingListItemView *itemView = [[DASettingListItemView alloc] initWithTitle:data[@"title"]
-                                                                       description:data[@"description"]
-                                                                     accessoryType:DASettingListItemAccessoryTypeSwitch];
-    [itemView.switchView setOn:[data[@"enabled"] boolValue] animated:NO];
-    itemView.switchView.accessibilityIdentifier = @"ai-analysis-switch";
-    [itemView.switchView addTarget:self action:@selector(handleSettingSwitchValueChanged:) forControlEvents:UIControlEventValueChanged];
-    [cardView addContentView:itemView];
-    return cardView;
+- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
+    return DAAlarmSettingsSectionCount;
 }
 
-- (DASettingCardView *)makeDetectionSettingsCardWithDetections:(NSArray<NSDictionary<NSString *, id> *> *)detections {
-    DASettingCardView *cardView = [[DASettingCardView alloc] initWithContentInsets:UIEdgeInsetsMake(0.0, 16.0, 0.0, 16.0) spacing:0.0];
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+    if (section == DAAlarmSettingsSectionDetections) {
+        return [self.pageData[@"detections"] count];
+    }
+    return 1;
+}
 
-    [detections enumerateObjectsUsingBlock:^(NSDictionary<NSString *, id> *itemData, NSUInteger index, BOOL *stop) {
-        DASettingListItemView *itemView = [[DASettingListItemView alloc] initWithTitle:itemData[@"title"]
-                                                                           description:nil
-                                                                         accessoryType:DASettingListItemAccessoryTypeSwitch];
-        [itemView.switchView setOn:[itemData[@"enabled"] boolValue] animated:NO];
-        itemView.switchView.accessibilityIdentifier = [NSString stringWithFormat:@"detection-%@-switch", itemData[@"key"]];
-        [itemView.switchView addTarget:self action:@selector(handleSettingSwitchValueChanged:) forControlEvents:UIControlEventValueChanged];
-        [cardView addContentView:itemView];
-        [itemView.heightAnchor constraintEqualToConstant:54.0].active = YES;
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+    switch (indexPath.section) {
+        case DAAlarmSettingsSectionHero:
+            return [self makeHeroCell];
+        case DAAlarmSettingsSectionMultiCamera:
+            return [self makeMultiCameraCell];
+        case DAAlarmSettingsSectionAIAnalysis:
+            return [self makeAIAnalysisCell];
+        case DAAlarmSettingsSectionDetections:
+            return [self makeDetectionCellAtIndex:indexPath.row];
+        case DAAlarmSettingsSectionCount:
+            return [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:nil];
+    }
+    return [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:nil];
+}
 
-        if (index < detections.count - 1) {
-            [cardView addContentView:[self makeSeparatorView]];
-        }
+- (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
+    switch (indexPath.section) {
+        case DAAlarmSettingsSectionHero:
+            return 152.0;
+        case DAAlarmSettingsSectionMultiCamera:
+            return [self selectedCameraNames].count > 0 ? 164.0 : 141.0;
+        case DAAlarmSettingsSectionAIAnalysis:
+            return 85.0;
+        case DAAlarmSettingsSectionDetections:
+            return 64.0;
+        case DAAlarmSettingsSectionCount:
+            return 0.0;
+    }
+    return 0.0;
+}
+
+- (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section {
+    return section == DAAlarmSettingsSectionDetections ? 27.0 : 0.01;
+}
+
+- (CGFloat)tableView:(UITableView *)tableView heightForFooterInSection:(NSInteger)section {
+    return 0.01;
+}
+
+- (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
+    if (section != DAAlarmSettingsSectionDetections) {
+        return nil;
+    }
+
+    UIView *headerView = [[UIView alloc] init];
+    headerView.backgroundColor = UIColor.clearColor;
+    UILabel *label = [[UILabel alloc] init];
+    label.text = @"智能侦测设置";
+    label.textColor = DASTokens.textSecondaryColor;
+    label.font = DASTokens.descriptionFont;
+    [headerView addSubview:label];
+
+    [label mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.leading.equalTo(headerView).offset(25.5);
+        make.top.equalTo(headerView);
     }];
 
-    return cardView;
+    return headerView;
 }
 
-- (DASettingCardView *)makeMultiCameraCardWithData:(NSDictionary<NSString *, id> *)data {
-    DASettingCardView *cardView = [[DASettingCardView alloc] initWithContentInsets:UIEdgeInsetsMake(16.0, 16.0, 16.0, 16.0) spacing:0.0];
-    DASettingListItemView *itemView = [[DASettingListItemView alloc] initWithTitle:data[@"title"]
-                                                                       description:data[@"description"]
-                                                                     accessoryType:DASettingListItemAccessoryTypeArrow];
-    [itemView setDetailContentView:[self makeMultiCameraActiveViewWithData:data]];
-    [cardView addContentView:itemView];
-
-    UITapGestureRecognizer *tapRecognizer = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(handleMultiCameraCardTap)];
-    [cardView addGestureRecognizer:tapRecognizer];
-    cardView.accessibilityIdentifier = @"multi-camera-card";
-    return cardView;
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    if (indexPath.section == DAAlarmSettingsSectionMultiCamera) {
+        [self pushMultiCameraDetailPage];
+    }
 }
 
-- (UIView *)makeMultiCameraActiveViewWithData:(NSDictionary<NSString *, id> *)data {
+- (UITableViewCell *)makeHeroCell {
+    DAHeroTableViewCell *cell = [[DAHeroTableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:nil];
+    [cell configureWithData:self.pageData[@"aiCard"]];
+    return cell;
+}
+
+- (UITableViewCell *)makeMultiCameraCell {
+    NSDictionary<NSString *, id> *data = self.pageData[@"multiCamera"];
+    DASettingsTableViewCell *cell = [[DASettingsTableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:nil];
+    [cell configureWithTitle:data[@"title"]
+                    subtitle:data[@"description"]
+               accessoryType:DASettingsTableViewCellAccessoryTypeNone
+                  detailView:[self makeMultiCameraDetailViewWithData:data]];
+    cell.accessibilityIdentifier = @"multi-camera-card";
+    return cell;
+}
+
+- (UITableViewCell *)makeAIAnalysisCell {
+    NSDictionary<NSString *, id> *data = self.pageData[@"aiAnalysis"];
+    DASettingsTableViewCell *cell = [[DASettingsTableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:nil];
+    [cell configureWithTitle:data[@"title"]
+                    subtitle:data[@"description"]
+               accessoryType:DASettingsTableViewCellAccessoryTypeSwitch
+                  detailView:nil];
+    [cell.switchView setOn:[data[@"enabled"] boolValue] animated:NO];
+    cell.switchView.accessibilityIdentifier = @"ai-analysis-switch";
+    [cell.switchView addTarget:self action:@selector(handleSettingSwitchValueChanged:) forControlEvents:UIControlEventValueChanged];
+    return cell;
+}
+
+- (UITableViewCell *)makeDetectionCellAtIndex:(NSUInteger)index {
+    NSArray<NSDictionary<NSString *, id> *> *detections = self.pageData[@"detections"];
+    NSDictionary<NSString *, id> *itemData = detections[index];
+    DASettingsTableViewCell *cell = [[DASettingsTableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:nil];
+    [cell configureWithTitle:itemData[@"title"]
+                    subtitle:nil
+               accessoryType:DASettingsTableViewCellAccessoryTypeSwitch
+                  detailView:nil];
+    [cell.switchView setOn:[itemData[@"enabled"] boolValue] animated:NO];
+    cell.switchView.accessibilityIdentifier = [NSString stringWithFormat:@"detection-%@-switch", itemData[@"key"]];
+    [cell.switchView addTarget:self action:@selector(handleSettingSwitchValueChanged:) forControlEvents:UIControlEventValueChanged];
+    return cell;
+}
+
+- (UIView *)makeMultiCameraDetailViewWithData:(NSDictionary<NSString *, id> *)data {
+    NSArray<NSString *> *selectedNames = [self selectedCameraNames];
+    BOOL hasSelection = selectedNames.count > 0;
+
     UIView *containerView = [[UIView alloc] init];
-    containerView.translatesAutoresizingMaskIntoConstraints = NO;
     containerView.backgroundColor = DASTokens.backgroundColor;
     containerView.layer.cornerRadius = 10.0;
     containerView.layer.masksToBounds = YES;
 
-    UIStackView *textStackView = [[UIStackView alloc] init];
-    textStackView.translatesAutoresizingMaskIntoConstraints = NO;
-    textStackView.axis = UILayoutConstraintAxisVertical;
-    textStackView.spacing = 5.0;
-    [containerView addSubview:textStackView];
+    DAAccessoryArrowView *arrowView = [[DAAccessoryArrowView alloc] init];
+    [containerView addSubview:arrowView];
 
-    UILabel *activeLabel = [[UILabel alloc] init];
-    activeLabel.text = data[@"activeLabel"];
-    activeLabel.textColor = DASTokens.textPrimaryColor;
-    activeLabel.font = DASTokens.bodyFont;
-    [textStackView addArrangedSubview:activeLabel];
+    if (hasSelection) {
+        UIStackView *textStackView = [[UIStackView alloc] init];
+        textStackView.axis = UILayoutConstraintAxisVertical;
+        textStackView.spacing = 5.0;
+        [containerView addSubview:textStackView];
 
-    UILabel *cameraLabel = [[UILabel alloc] init];
-    cameraLabel.text = [self cameraListTextFromData:data];
-    cameraLabel.textColor = DASTokens.textSecondaryColor;
-    cameraLabel.font = DASTokens.descriptionFont;
-    cameraLabel.numberOfLines = 1;
-    [textStackView addArrangedSubview:cameraLabel];
+        UILabel *activeLabel = [[UILabel alloc] init];
+        activeLabel.text = data[@"activeLabel"];
+        activeLabel.textColor = DASTokens.textPrimaryColor;
+        activeLabel.font = DASTokens.bodyFont;
+        [textStackView addArrangedSubview:activeLabel];
 
-    [NSLayoutConstraint activateConstraints:@[
-        [containerView.heightAnchor constraintEqualToConstant:58.0],
-        [textStackView.leadingAnchor constraintEqualToAnchor:containerView.leadingAnchor constant:12.0],
-        [textStackView.trailingAnchor constraintEqualToAnchor:containerView.trailingAnchor constant:-12.0],
-        [textStackView.centerYAnchor constraintEqualToAnchor:containerView.centerYAnchor]
-    ]];
+        UILabel *cameraLabel = [[UILabel alloc] init];
+        cameraLabel.text = [selectedNames componentsJoinedByString:@"、"];
+        cameraLabel.textColor = DASTokens.textSecondaryColor;
+        cameraLabel.font = DASTokens.descriptionFont;
+        cameraLabel.numberOfLines = 1;
+        [textStackView addArrangedSubview:cameraLabel];
+
+        [textStackView mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.leading.equalTo(containerView).offset(12.0);
+            make.trailing.lessThanOrEqualTo(arrowView.mas_leading).offset(-12.0);
+            make.centerY.equalTo(containerView);
+        }];
+    } else {
+        UILabel *emptyLabel = [[UILabel alloc] init];
+        emptyLabel.text = data[@"emptyTitle"];
+        emptyLabel.textColor = DASTokens.textSecondaryColor;
+        emptyLabel.font = DASTokens.descriptionFont;
+        [containerView addSubview:emptyLabel];
+
+        [emptyLabel mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.leading.equalTo(containerView).offset(12.0);
+            make.centerY.equalTo(containerView);
+            make.trailing.lessThanOrEqualTo(arrowView.mas_leading).offset(-12.0);
+        }];
+    }
+
+    [containerView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.height.mas_equalTo(hasSelection ? 67.0 : 44.0);
+    }];
+    [arrowView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.trailing.equalTo(containerView).offset(-12.0);
+        make.centerY.equalTo(containerView);
+    }];
 
     return containerView;
 }
 
-- (NSString *)cameraListTextFromData:(NSDictionary<NSString *, id> *)data {
-    NSArray<NSString *> *cameras = data[@"cameras"];
-    return [cameras componentsJoinedByString:@"、"];
+- (void)pushMultiCameraDetailPage {
+    NSDictionary<NSString *, id> *multiCamera = self.pageData[@"multiCamera"];
+    DAMultiCameraDetailViewController *detailViewController = [[DAMultiCameraDetailViewController alloc] initWithCameraItems:[self immutableCameraItems]
+                                                                                                          enabledDetections:multiCamera[@"enabledDetections"]];
+    detailViewController.delegate = self;
+    [self.navigationController pushViewController:detailViewController animated:YES];
 }
 
-- (UILabel *)makeSectionTitleLabelWithText:(NSString *)text {
-    UILabel *label = [[UILabel alloc] init];
-    label.translatesAutoresizingMaskIntoConstraints = NO;
-    label.text = text;
-    label.textColor = DASTokens.textSecondaryColor;
-    label.font = DASTokens.descriptionFont;
-    return label;
+- (NSMutableArray<NSMutableDictionary<NSString *, id> *> *)mutableCameraItemsFromData:(NSArray<NSDictionary<NSString *, id> *> *)items {
+    NSMutableArray<NSMutableDictionary<NSString *, id> *> *mutableItems = [NSMutableArray arrayWithCapacity:items.count];
+    for (NSDictionary<NSString *, id> *item in items) {
+        [mutableItems addObject:[item mutableCopy]];
+    }
+    return mutableItems;
 }
 
-- (UIView *)makeSeparatorView {
-    UIView *separatorView = [[UIView alloc] init];
-    separatorView.translatesAutoresizingMaskIntoConstraints = NO;
-    separatorView.backgroundColor = [DASTokens.backgroundColor colorWithAlphaComponent:1.0];
-    [separatorView.heightAnchor constraintEqualToConstant:0.5].active = YES;
-    return separatorView;
+- (NSArray<NSDictionary<NSString *, id> *> *)immutableCameraItems {
+    NSMutableArray<NSDictionary<NSString *, id> *> *items = [NSMutableArray arrayWithCapacity:self.cameraItems.count];
+    for (NSDictionary<NSString *, id> *item in self.cameraItems) {
+        [items addObject:[item copy]];
+    }
+    return items;
+}
+
+- (NSArray<NSString *> *)selectedCameraNames {
+    NSMutableArray<NSString *> *names = [NSMutableArray array];
+    for (NSDictionary<NSString *, id> *item in self.cameraItems) {
+        if ([item[@"selected"] boolValue]) {
+            [names addObject:item[@"title"]];
+        }
+    }
+    return names;
+}
+
+- (void)multiCameraDetailViewController:(DAMultiCameraDetailViewController *)viewController
+              didUpdateCameraSelections:(NSArray<NSDictionary<NSString *,id> *> *)cameraItems {
+    self.cameraItems = [self mutableCameraItemsFromData:cameraItems];
+    NSIndexPath *indexPath = [NSIndexPath indexPathForRow:0 inSection:DAAlarmSettingsSectionMultiCamera];
+    [self.tableView reloadRowsAtIndexPaths:@[indexPath] withRowAnimation:UITableViewRowAnimationAutomatic];
 }
 
 - (void)handleBackButtonTap {
+    if (self.navigationController.viewControllers.count > 1) {
+        [self.navigationController popViewControllerAnimated:YES];
+        return;
+    }
     NSLog(@"Detection alarm settings back tapped");
 }
 
 - (void)handleSettingSwitchValueChanged:(DASettingSwitchView *)sender {
     NSLog(@"Detection alarm setting switched: %@ = %@", sender.accessibilityIdentifier, sender.isOn ? @"on" : @"off");
-}
-
-- (void)handleMultiCameraCardTap {
-    NSLog(@"Multi-camera detection card tapped");
 }
 
 @end

@@ -6,18 +6,21 @@ Objective-C/UIKit demo for the "侦测报警设置" UI.
 
 - Project: 侦测报警设置 iOS Demo
 - Parent issue: AOV-5
-- Current issue: AOV-13
+- Current issue: AOV-14
 
 ## Figma
 
 - File key: `eGIR8x8Ej05mdDdsjfj4Rm`
 - Node: `2007:287`
 - Frame: `侦测报警设置-多镜头开`
+- Additional recovered frame: `2001:332`
+- Additional frame name: `侦测报警设置-设置镜头`
 
 ## Requirements
 
 - Xcode 26.0.1 or newer
 - iOS Simulator
+- CocoaPods 1.16.x or newer
 
 ## Implementation Notes
 
@@ -25,23 +28,29 @@ Objective-C/UIKit demo for the "侦测报警设置" UI.
 - `DAMockDataProvider` owns the page copy and mock switch/camera state.
 - `DAAIHeroCardView` renders the top AI analysis renewal card with gradient styling and a local illustration placeholder.
 - `DASettingCardView`, `DASettingListItemView`, `DASettingSwitchView`, and `DAAccessoryArrowView` provide reusable settings primitives.
-- `ViewController` renders the AI analysis switch and smart detection switch list from mock data.
-- `ViewController` renders the multi-camera active card from mock camera data.
-- `ViewController` owns the safe-area page shell, custom top navigation, and reusable scroll content container.
+- `ViewController` now renders the second-level settings page with `UITableView` sections and Masonry constraints.
+- `DAHeroTableViewCell` and `DASettingsTableViewCell` provide table-backed card/list rows.
+- `DAMultiCameraDetailViewController` renders the third-level camera settings page and synchronizes camera selections back to the second-level page through a delegate.
+- `DAMultiCameraDiagramView` draws the four-camera diagram locally to match the Figma structure when original image assets are unavailable.
+- `Podfile` imports Masonry through CocoaPods; open the `.xcworkspace` after running `pod install`.
 - `Info.plist` declares a launch screen so the app runs full-screen on modern iPhone simulators.
 - Later UI issues should consume these token and data APIs instead of scattering constants in view code.
 
 ## Visual Verification
 
 - Verified on iPhone 16 Simulator with iOS 18.5.
-- The AI card, switch rows, smart detection section, and multi-camera active card match the Figma layout structure and mock copy for node `2007:287`.
-- Known difference: the AI hero illustration is a UIKit-drawn local placeholder rather than the exact Figma vector asset.
+- The second-level page now follows the recovered Figma ordering: AI card, multi-camera card, AI analysis switch, smart detection settings.
+- The multi-camera card pushes the third-level camera settings page.
+- The third-level page includes description copy, a four-camera diagram, camera switches, and enabled detection chips.
+- Known difference: the AI hero illustration and camera diagram are UIKit-drawn local placeholders rather than exact Figma image/vector assets.
+- Current screenshots: `/tmp/aov14-main.png` and `/tmp/aov14-detail.png`.
 
 ## Build
 
 ```sh
+pod install
 xcodebuild \
-  -project DetectionAlarmSettingsDemo.xcodeproj \
+  -workspace DetectionAlarmSettingsDemo.xcworkspace \
   -scheme DetectionAlarmSettingsDemo \
   -sdk iphonesimulator \
   -configuration Debug \
